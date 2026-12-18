@@ -246,7 +246,7 @@ export const SPECIMEN_PROJECTS: SpecimenProject[] = [
       'Stage 3 translates reference vs. alternate codons to emit HGVS c./p. notation and clinical impact tiers with full unittest coverage.',
     ],
     stack: ['Python 3.10+', 'VCF v4.2', 'FASTA', 'HGVS', 'unittest'],
-    githubUrl: 'https://github.com/Adventure-07',
+    githubUrl: 'https://github.com/Adventure-07/variant-calling-annotator',
   },
   {
     id: 'scrna-seq-explorer',
