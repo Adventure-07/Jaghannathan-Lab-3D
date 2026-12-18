@@ -352,42 +352,32 @@ export function BacteriaLabCanvas({
       });
     });
 
-    // 4. Ambient Micro-Particles
-    const pCount = 220;
-    const pPos = new Float32Array(pCount * 3);
-    const pCol = new Float32Array(pCount * 3);
-    const palette = [
-      new THREE.Color(0xf97316),
-      new THREE.Color(0xfbbf24),
-      new THREE.Color(0x0d9488),
-      new THREE.Color(0xe11d48),
-    ];
+    // 4. Soft Translucent Bio-Bokeh Depth Spheres (organic glass atmosphere)
+    const pCount = 48;
+    const bokehGroup = new THREE.Group();
+    const palette = [0xf97316, 0xfbbf24, 0x14b8a6, 0xfb7185];
+    const orbGeo = new THREE.SphereGeometry(1, 20, 20);
     for (let i = 0; i < pCount; i++) {
-      const r = 4.2 + Math.random() * 11;
+      const r = 5.2 + Math.random() * 9.5;
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
-      pPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      pPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      pPos[i * 3 + 2] = r * Math.cos(phi);
-      const c = palette[i % palette.length];
-      pCol[i * 3] = c.r;
-      pCol[i * 3 + 1] = c.g;
-      pCol[i * 3 + 2] = c.b;
-    }
-    const particleGeo = new THREE.BufferGeometry();
-    particleGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-    particleGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
-    const particles = new THREE.Points(
-      particleGeo,
-      new THREE.PointsMaterial({
-        size: 0.085,
-        vertexColors: true,
+      const orbMat = new THREE.MeshBasicMaterial({
+        color: palette[i % palette.length],
         transparent: true,
-        opacity: 0.45,
+        opacity: 0.09 + Math.random() * 0.1,
         depthWrite: false,
-      })
-    );
-    scene.add(particles);
+      });
+      const orb = new THREE.Mesh(orbGeo, orbMat);
+      const s = 0.12 + Math.random() * 0.34;
+      orb.scale.set(s, s, s);
+      orb.position.set(
+        r * Math.sin(phi) * Math.cos(theta),
+        r * Math.sin(phi) * Math.sin(theta),
+        r * Math.cos(phi) - 2.5
+      );
+      bokehGroup.add(orb);
+    }
+    scene.add(bokehGroup);
 
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2(-99, -99);
@@ -478,7 +468,8 @@ export function BacteriaLabCanvas({
         f.mesh.rotation.z = t * (idx === 0 ? 0.12 : -0.09);
       });
 
-      particles.rotation.y = t * 0.025;
+      bokehGroup.rotation.y = t * 0.022;
+      bokehGroup.rotation.x = Math.sin(t * 0.15) * 0.05;
 
       const width = window.innerWidth;
       const height = window.innerHeight;
@@ -546,8 +537,39 @@ export function BacteriaLabCanvas({
 
   return (
     <div className="fixed inset-0 z-0">
-      <div ref={mountRef} className="w-full h-full" />
-      <div className="fixed inset-0 pointer-events-none biolab-grid opacity-55" />
+      {/* Organic Silk-Wave & Bio-Bokeh Backdrop (replaces square graph grid) */}
+      <div className="fixed inset-0 pointer-events-none biolab-grid" />
+      <svg
+        className="fixed inset-0 w-full h-full pointer-events-none opacity-45"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="silkA" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#fb923c" stopOpacity="0.22" />
+            <stop offset="50%" stopColor="#f59e0b" stopOpacity="0.1" />
+            <stop offset="100%" stopColor="#14b8a6" stopOpacity="0.16" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M-80 680 C 260 510, 560 820, 940 610 C 1220 455, 1380 540, 1520 420"
+          fill="none"
+          stroke="url(#silkA)"
+          strokeWidth="2.5"
+        />
+        <path
+          d="M-60 260 C 310 410, 650 110, 1010 290 C 1260 415, 1390 250, 1520 310"
+          fill="none"
+          stroke="url(#silkA)"
+          strokeWidth="2"
+        />
+        <circle cx="240" cy="700" r="210" fill="none" stroke="#fdba74" strokeOpacity="0.22" strokeWidth="1.2" />
+        <circle cx="1180" cy="210" r="260" fill="none" stroke="#5eead4" strokeOpacity="0.18" strokeWidth="1.2" />
+      </svg>
+      <div className="fixed -top-24 -left-24 w-96 h-96 rounded-full bg-orange-300/25 blur-3xl pointer-events-none bio-orb-slow" />
+      <div className="fixed -bottom-24 -right-24 w-[28rem] h-[28rem] rounded-full bg-teal-300/15 blur-3xl pointer-events-none bio-orb-slow" />
+      <div ref={mountRef} className="relative z-[1] w-full h-full" />
 
       {showPins && (
         <div className="fixed inset-0 pointer-events-none z-10 overflow-hidden">
