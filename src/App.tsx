@@ -220,6 +220,13 @@ export function App() {
                   .replace('Circular ', '')
                   .replace(' Complex', '')
                   .replace(' Node', '')
+                  .replace('DNA Major Groove', 'HelixForge')
+                  .replace('DNA Transcription Hub', 'GSE10072')
+                  .replace('Polymerase', 'Offline AI')
+                  .replace('3′ Promoter', 'Contact')
+                  .replace('5′ Telomere', 'Shigella NGS')
+                  .replace('Minor Groove', 'Soil Meta')
+                  .replace('Nucleoid Core', 'Identity')
                   .split(' — ')[0];
                 return (
                   <button
