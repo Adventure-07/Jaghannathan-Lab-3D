@@ -44,6 +44,8 @@ export interface BacterialHotspot {
 const byId = (id: string) => SPECIMEN_PROJECTS.find((p) => p.id === id)!;
 
 const helixForge = byId('helixforge-studio');
+const reportLens = byId('reportlens-studio');
+const bioCheck = byId('biocheck-toolkit');
 const bioDataTrust = byId('biodatatrust');
 const batchAdme = byId('batch-adme');
 const soilMeta = byId('soil-metagenomics');
@@ -73,10 +75,10 @@ export const BACTERIA_HOTSPOTS: BacterialHotspot[] = [
       `Education: ${PROFILE.degree} at ${PROFILE.university}.`,
       `Leadership: ${PROFILE.leadership}.`,
       `Languages: ${PROFILE.languages.join(' & ')}.`,
-      '3 deployed BioTech web apps (HelixForge Studio, BioDataTrust, Batch ADME) + 2 offline internships at InSilicoMics Research.',
+      '4 deployed BioTech web apps (HelixForge Studio, ReportLens, BioDataTrust, Batch ADME) + 2 offline internships at InSilicoMics Research.',
     ],
     metrics: [
-      { label: 'Deployed Web Apps', value: '3 Live' },
+      { label: 'Deployed Web Apps', value: '4 Live' },
       { label: 'Internships', value: '2× Offline' },
       { label: 'Graduation', value: '2028' },
     ],
@@ -99,6 +101,40 @@ export const BACTERIA_HOTSPOTS: BacterialHotspot[] = [
     metrics: helixForge.metrics,
     tags: helixForge.stack,
     liveUrl: helixForge.liveUrl,
+  },
+  {
+    id: 'plasmid-reportlens',
+    organelleName: 'Circular Plasmid γ — ReportLens',
+    biologicalRole: 'Zero-Upload Clinical & Paper Lab Clarity Studio',
+    categoryLabel: 'Live Web App · OCR & Privacy',
+    kind: 'plasmid',
+    color: reportLens.accentColor,
+    position: [-0.85, 0.95, 1.55],
+    cameraOffset: [-0.4, 0.85, 3.6],
+    title: reportLens.title,
+    subtitle: reportLens.organismOrDataset,
+    summary: reportLens.summary,
+    highlights: reportLens.highlights,
+    metrics: reportLens.metrics,
+    tags: reportLens.stack,
+    liveUrl: reportLens.liveUrl,
+  },
+  {
+    id: 'granule-biocheck',
+    organelleName: 'Quality Gate — BioCheck RC1',
+    biologicalRole: 'Offline RNA-seq Count Matrix & Metadata QC Toolkit',
+    categoryLabel: 'Pipeline · RNA-seq QC',
+    kind: 'granule',
+    color: bioCheck.accentColor,
+    position: [1.95, 0.15, 1.35],
+    cameraOffset: [1.05, 0.3, 3.5],
+    title: bioCheck.title,
+    subtitle: bioCheck.organismOrDataset,
+    summary: bioCheck.summary,
+    highlights: bioCheck.highlights,
+    metrics: bioCheck.metrics,
+    tags: bioCheck.stack,
+    githubUrl: bioCheck.githubUrl,
   },
   {
     id: 'plasmid-biodatatrust',

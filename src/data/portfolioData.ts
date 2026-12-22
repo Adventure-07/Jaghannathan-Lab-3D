@@ -37,7 +37,7 @@ export const PROFILE = {
 };
 
 export const HERO_METRICS = [
-  { value: '3 Live', label: 'Deployed BioTech Web Apps' },
+  { value: '4 Live', label: 'Deployed BioTech Web Apps' },
   { value: '89,488', label: 'Metagenomic Contigs (AIxLife)' },
   { value: '22,283', label: 'Probes Analyzed (GSE10072)' },
   { value: '2×', label: 'InSilicoMics Internships' },
@@ -71,6 +71,58 @@ export const SPECIMEN_PROJECTS: SpecimenProject[] = [
     liveUrl: 'https://helixforge-studio.netlify.app',
   },
   {
+    id: 'reportlens-studio',
+    rungIndex: 0,
+    title: 'ReportLens — Private Lab Clarity Studio',
+    shortName: 'ReportLens',
+    category: 'web',
+    badge: 'Flagship · Live Zero-Upload App',
+    organismOrDataset: '64 Biomarkers · 10 Clinical Panels',
+    accentColor: '#0f766e',
+    summary:
+      'Privacy-first, 100% client-side lab & paper report translator featuring live camera/photo OCR, 64 biomarkers across 10 panels, encrypted AES-256-GCM vaults, and printable Doctor Briefs.',
+    biologicalDataInside:
+      'CBC, Lipid, Advanced Cardiac (ApoB, Lp(a)), Metabolic/Kidney, Liver, Thyroid, Hormones, Vitamins/Minerals, Inflammation, and Autoimmune/Screening panels with US/SI conversions and global format parsing.',
+    metrics: [
+      { label: 'Biomarkers', value: '64 / 10 Panels' },
+      { label: 'Privacy', value: '0 File Uploads' },
+      { label: 'Languages', value: 'EN · TA · HI · ES' },
+    ],
+    highlights: [
+      'Physical paper capture via live webcam scanner, mobile rear-camera photo upload, scanned-PDF OCR fallback (Tesseract.js), and side-by-side value review.',
+      'Verified 62/62 (100%) parsing accuracy across real-world LabCorp (US), Apollo / Dr Lal (India), and NHS UK (SI) report formats.',
+      'Includes AES-256-GCM encrypted local backups, cross-marker pattern signals, med-lab interference warnings (Biotin, Metformin, Creatine), WCAG AA+ accessibility, and installable PWA.',
+    ],
+    stack: ['React 19', 'TypeScript', 'Tesseract.js OCR', 'pdf.js', 'Web Crypto API', 'Netlify'],
+    liveUrl: 'https://reportlens-studio.netlify.app',
+  },
+  {
+    id: 'biocheck-toolkit',
+    rungIndex: 10,
+    title: 'BioCheck — RNA-seq Data Quality Toolkit',
+    shortName: 'BioCheck',
+    category: 'genomics',
+    badge: 'Release Candidate 1 · Toolkit',
+    organismOrDataset: 'RNA-seq Count Matrices & Metadata',
+    accentColor: '#0284c7',
+    summary:
+      'Offline Python bioinformatics data quality toolkit that validates RNA-seq count tables and sample metadata before downstream analysis — catching missing values, duplicates, invalid counts, and swapped sample ordering.',
+    biologicalDataInside:
+      'Cross-validates gene-by-sample count matrices against sample sheets (detecting subtle order swaps like S01,S02,S03 vs. S02,S01,S03) with CLI, Python API, Tkinter desktop GUI, and interactive HTML reports.',
+    metrics: [
+      { label: 'Release', value: 'RC1 · Python 3.10+' },
+      { label: 'Interfaces', value: 'CLI · API · GUI' },
+      { label: 'Output', value: 'Interactive HTML' },
+    ],
+    highlights: [
+      'Detects missing values, duplicate identifiers, invalid negative/non-integer counts, and mismatched sample label ordering before DE analysis.',
+      'Runs 100% locally via Python, terminal CLI (`python3 run.py demo`), or Tkinter desktop window with zero cloud dependency.',
+      'Exports self-contained interactive HTML audit reports (`review.html`) with pass/fail exit codes for CI and lab workflows.',
+    ],
+    stack: ['Python 3.10+', 'RNA-seq QC', 'Tkinter GUI', 'CLI', 'HTML Reports'],
+    githubUrl: 'https://github.com/Adventure-07/BioCheck',
+  },
+  {
     id: 'biodatatrust',
     rungIndex: 1,
     title: 'BioDataTrust — Bioactivity Quality Platform',
@@ -95,7 +147,7 @@ export const SPECIMEN_PROJECTS: SpecimenProject[] = [
     ],
     stack: ['Python', 'FastAPI', 'React', 'Vite', 'ChEMBL'],
     liveUrl: 'https://bio-data-trust-deploy.vercel.app/',
-    githubUrl: 'https://github.com/Adventure-07',
+    githubUrl: 'https://github.com/Adventure-07/BioDataTrust-deploy',
   },
   {
     id: 'batch-adme',
@@ -121,7 +173,7 @@ export const SPECIMEN_PROJECTS: SpecimenProject[] = [
     ],
     stack: ['Python', 'RDKit', 'React', 'Flask / FastAPI'],
     liveUrl: 'https://batchadme-studio.netlify.app',
-    githubUrl: 'https://github.com/Adventure-07',
+    githubUrl: 'https://github.com/Adventure-07/batchadme-studio',
   },
   {
     id: 'soil-metagenomics',
@@ -197,6 +249,7 @@ export const SPECIMEN_PROJECTS: SpecimenProject[] = [
       'Documented alveolar/endothelial cellularity confounders and adjacent-margin limitations.',
     ],
     stack: ['Python 3.10+', 'Welch t-test', 'BH FDR', 'NCBI GEO', 'unittest'],
+    githubUrl: 'https://github.com/Adventure-07/capstone-public-dataset-analysis',
   },
   {
     id: 'phix174-blastp',
@@ -221,6 +274,7 @@ export const SPECIMEN_PROJECTS: SpecimenProject[] = [
       'Built EMBL-EBI REST BLASTP 2.16.0+ client separating true mammalian HBB orthologs from higher-scoring HBD paralogs with full unit-test coverage.',
     ],
     stack: ['Python 3.10+', 'EMBL-EBI REST', 'BLASTP 2.16.0+', 'FASTA', 'unittest'],
+    githubUrl: 'https://github.com/Adventure-07/database-search-annotation',
   },
   {
     id: 'variant-calling-annotator',
